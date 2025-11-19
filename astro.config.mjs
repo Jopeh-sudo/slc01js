@@ -6,20 +6,24 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: '📖 Student led confrence #1 Joseph',
+			// social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
 			sidebar: [
 				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
+					label: '🏡 Home',
+					autogenerate: { directory: 'home' },
 				},
 				{
-					label: 'Reference',
-					autogenerate: { directory: 'reference' },
+					label: '🧠 Learning skills',
+					autogenerate: { directory: 'skills' },
 				},
+				{
+					label: '📚 Portfolio examples',
+					autogenerate: { directory: 'examples' },
+				},
+			],
+			customCss: [
+				'./src/styles/main.css'
 			],
 		}),
 	],
